@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>Restaurant MS</h2>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#menu">Food Menu</a>
+        <a href="#orders">Orders</a>
+        <a href="#tables">Tables</a>
+        <a href="#reservations">Reservations</a>
+    </div>
+
+    <main class="main-content">
+
+        <header>
+            <h1>Restaurant Dashboard</h1>
+            <p>Welcome to your Restaurant Management System!</p>
+        </header>
+
+        <section class="cards" id="dashboard">
+            <div class="card">
+                <h3>Total Orders</h3>
+                <h2 id="orderCount">0</h2>
+            </div>
+            <div class="card">
+                <h3>Food Items</h3>
+                <h2 id="foodCount">0</h2>
+            </div>
+            <div class="card">
+                <h3>Restaurant Tables</h3>
+                <h2 id="tableCount">12</h2>
+            </div>
+            <div class="card">
+                <h3>Today's Sales</h3>
+                <h2>£450</h2>
+            </div>
+        </section>
+
+        <section class="welcome">
+            <h2>Manage Your Restaurant</h2>
+            <p>Manage food menus, customer orders, tables and reservations from one place.</p>
+            <button onclick="showMessage()">Test Website</button>
+        </section>
+
+        <section class="menu-section" id="menu">
+            <h2>Food Menu Management</h2>
+            <p>Add and manage restaurant food items.</p>
+
+            <div class="menu-form">
+                <input type="text" id="foodName" placeholder="Enter food name">
+                <input type="number" id="foodPrice" placeholder="Enter price" min="0.01" step="0.01">
+                <button onclick="addFood()">Add Food</button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Food Name</th>
+                            <th>Price</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="foodList"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="orders-section" id="orders">
+            <h2>Customer Order Management</h2>
+            <p>Add customer orders and manage their order status.</p>
+
+            <div class="order-form">
+                <input type="text" id="customerName" placeholder="Enter customer name">
+                <select id="orderFood">
+                    <option value="">Select food item</option>
+                </select>
+                <input type="number" id="orderQuantity" placeholder="Quantity" min="1" value="1">
+                <button onclick="addOrder()">Add Order</button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Food Item</th>
+                            <th>Quantity</th>
+                            <th>Total Price</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orderList"></tbody>
+                </table>
+            </div>
+
+            <p id="emptyOrders" class="empty-message">No orders have been added yet.</p>
+        </section>
+
+        <section class="tables-section" id="tables">
+            <h2>Restaurant Tables Management</h2>
+            <p>View and manage restaurant table availability.</p>
+
+            <div class="table-form">
+                <input type="text" id="newTableName" placeholder="Enter table name">
+                <button onclick="addTable()">Add Table</button>
+            </div>
+
+            <div class="table-summary">
+                <div class="summary-card">
+                    <h3>Total Tables</h3>
+                    <h2 id="totalTables">12</h2>
+                </div>
+                <div class="summary-card">
+                    <h3>Available</h3>
+                    <h2 id="availableTables">12</h2>
+                </div>
+                <div class="summary-card">
+                    <h3>Occupied</h3>
+                    <h2 id="occupiedTables">0</h2>
+                </div>
+            </div>
+
+            <div id="tableGrid" class="table-grid"></div>
+        </section>
+
+        <section class="reservations-section" id="reservations">
+            <h2>Reservation Management</h2>
+            <p>Add and manage customer table reservations.</p>
+
+            <div class="reservation-form">
+                <input type="text" id="reservationName" placeholder="Customer name">
+
+                <input type="date" id="reservationDate">
+
+                <input type="time" id="reservationTime">
+
+                <input type="number" id="guestCount" placeholder="Number of guests" min="1">
+
+                <select id="reservationTable">
+                    <option value="">Select a table</option>
+                </select>
+
+                <button onclick="addReservation()">Add Reservation</button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Guests</th>
+                            <th>Table</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reservationList"></tbody>
+                </table>
+            </div>
+
+            <p id="emptyReservations" class="empty-message">
+                No reservations have been added yet.
+            </p>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
